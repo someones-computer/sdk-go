@@ -2977,6 +2977,7 @@ components:
         capacity:
           additionalProperties:
             nullable: true
+            type: string
           description: |-
             Observed capacity snapshot (cpu/mem/nodes), reconciled from the swarm —
             whatever {@see \App\Service\Swarm\SwarmHealth::$capacity} carried at the
@@ -3105,7 +3106,7 @@ components:
           lastSeenAt: 2000-01-23T04:56:07.000+00:00
           lastError: lastError
           version:
-            key: ""
+            key: version
           templateVmid: 6
           templateAlpineVersion: templateAlpineVersion
           templateBuiltAt: 2000-01-23T04:56:07.000+00:00
@@ -3276,7 +3277,7 @@ components:
         lastSeenAt: 2000-01-23T04:56:07.000+00:00
         lastError: lastError
         version:
-          key: ""
+          key: version
         templateVmid: 6
         templateAlpineVersion: templateAlpineVersion
         templateBuiltAt: 2000-01-23T04:56:07.000+00:00
@@ -3328,6 +3329,7 @@ components:
         version:
           additionalProperties:
             nullable: true
+            type: string
           description: |-
             Observed `GET /version` snapshot (release, repoid). Observed state, so it
             is whatever the last probe saw and is never authoritative.
@@ -3397,7 +3399,7 @@ components:
         hostname: hostname
         state: state
         capacity:
-          key: ""
+          key: capacity
         id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         createdAt: 2000-01-23T04:56:07.000+00:00
         updatedAt: 2000-01-23T04:56:07.000+00:00
@@ -3418,6 +3420,7 @@ components:
         capacity:
           additionalProperties:
             nullable: true
+            type: string
           description: "This node's share of the cluster's capacity, as the reconciler\
             \ read it."
           nullable: true
@@ -3449,7 +3452,7 @@ components:
         - roles
         lastSeenAt: 2000-01-23T04:56:07.000+00:00
         capacity:
-          key: ""
+          key: capacity
         labels:
           key: labels
         ingressInstalledAt: 2000-01-23T04:56:07.000+00:00
@@ -3463,7 +3466,7 @@ components:
           hostname: hostname
           state: state
           capacity:
-            key: ""
+            key: capacity
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           createdAt: 2000-01-23T04:56:07.000+00:00
           updatedAt: 2000-01-23T04:56:07.000+00:00
@@ -3472,7 +3475,7 @@ components:
           hostname: hostname
           state: state
           capacity:
-            key: ""
+            key: capacity
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           createdAt: 2000-01-23T04:56:07.000+00:00
           updatedAt: 2000-01-23T04:56:07.000+00:00
@@ -3487,7 +3490,7 @@ components:
             lastSeenAt: 2000-01-23T04:56:07.000+00:00
             lastError: lastError
             version:
-              key: ""
+              key: version
             templateVmid: 6
             templateAlpineVersion: templateAlpineVersion
             templateBuiltAt: 2000-01-23T04:56:07.000+00:00
@@ -3525,7 +3528,7 @@ components:
             lastSeenAt: 2000-01-23T04:56:07.000+00:00
             lastError: lastError
             version:
-              key: ""
+              key: version
             templateVmid: 6
             templateAlpineVersion: templateAlpineVersion
             templateBuiltAt: 2000-01-23T04:56:07.000+00:00
@@ -3612,6 +3615,7 @@ components:
         capacity:
           additionalProperties:
             nullable: true
+            type: string
           description: |-
             Observed capacity snapshot (cpu/mem/nodes), reconciled from the swarm —
             whatever {@see \App\Service\Swarm\SwarmHealth::$capacity} carried at the
@@ -4114,7 +4118,7 @@ components:
             lastSeenAt: 2000-01-23T04:56:07.000+00:00
             lastError: lastError
             version:
-              key: ""
+              key: version
             templateVmid: 6
             templateAlpineVersion: templateAlpineVersion
             templateBuiltAt: 2000-01-23T04:56:07.000+00:00
@@ -4152,7 +4156,7 @@ components:
             lastSeenAt: 2000-01-23T04:56:07.000+00:00
             lastError: lastError
             version:
-              key: ""
+              key: version
             templateVmid: 6
             templateAlpineVersion: templateAlpineVersion
             templateBuiltAt: 2000-01-23T04:56:07.000+00:00
@@ -4702,6 +4706,7 @@ components:
         settings:
           additionalProperties:
             nullable: true
+            type: string
           nullable: true
           type: object
         version:
@@ -4743,6 +4748,7 @@ components:
         settings:
           additionalProperties:
             nullable: true
+            type: string
           description: The fields of the game's settings schema. A field left out
             takes its default.
           type: object
