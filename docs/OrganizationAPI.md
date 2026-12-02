@@ -238,8 +238,8 @@ import (
 
 func main() {
 	page := int32(56) // int32 | The collection page number (optional) (default to 1)
-	slug := "slug_example" // string |  (optional)
-	slug2 := []string{"Inner_example"} // []string |  (optional)
+	slug := "slug_example" // string | Only the organization with this exact slug. (optional)
+	slug2 := []string{[]string{"Slug_example"}} // []string | Only the organization with this exact slug. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -265,8 +265,8 @@ Other parameters are passed through a pointer to a apiOrganizationsListRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int32** | The collection page number | [default to 1]
- **slug** | **string** |  | 
- **slug2** | **[]string** |  | 
+ **slug** | **string** | Only the organization with this exact slug. | 
+ **slug2** | **[][]string** | Only the organization with this exact slug. | 
 
 ### Return type
 

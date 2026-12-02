@@ -17,7 +17,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"reflect"
 )
 
 
@@ -400,37 +399,37 @@ func (r ApiApplicationsListRequest) Page(page int32) ApiApplicationsListRequest 
 	return r
 }
 
-// 
+// Only applications with this exact slug.
 func (r ApiApplicationsListRequest) Slug(slug string) ApiApplicationsListRequest {
 	r.slug = &slug
 	return r
 }
 
-// 
+// Only applications with this exact slug.
 func (r ApiApplicationsListRequest) Slug2(slug2 []string) ApiApplicationsListRequest {
 	r.slug2 = &slug2
 	return r
 }
 
-// 
+// Only applications of this organization, by IRI.
 func (r ApiApplicationsListRequest) Organization(organization string) ApiApplicationsListRequest {
 	r.organization = &organization
 	return r
 }
 
-// 
+// Only applications of this organization, by IRI.
 func (r ApiApplicationsListRequest) Organization2(organization2 []string) ApiApplicationsListRequest {
 	r.organization2 = &organization2
 	return r
 }
 
-// 
+// Only applications of the organization with this exact slug.
 func (r ApiApplicationsListRequest) OrganizationSlug(organizationSlug string) ApiApplicationsListRequest {
 	r.organizationSlug = &organizationSlug
 	return r
 }
 
-// 
+// Only applications of the organization with this exact slug.
 func (r ApiApplicationsListRequest) OrganizationSlug2(organizationSlug2 []string) ApiApplicationsListRequest {
 	r.organizationSlug2 = &organizationSlug2
 	return r
@@ -487,43 +486,19 @@ func (a *ApplicationAPIService) ApplicationsListExecute(r ApiApplicationsListReq
 		parameterAddToHeaderOrQuery(localVarQueryParams, "slug", r.slug, "form", "")
 	}
 	if r.slug2 != nil {
-		t := *r.slug2
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "slug[]", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "slug[]", t, "form", "multi")
-		}
+		parameterAddToHeaderOrQuery(localVarQueryParams, "slug[]", r.slug2, "deepObject", "csv")
 	}
 	if r.organization != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "organization", r.organization, "form", "")
 	}
 	if r.organization2 != nil {
-		t := *r.organization2
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "organization[]", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "organization[]", t, "form", "multi")
-		}
+		parameterAddToHeaderOrQuery(localVarQueryParams, "organization[]", r.organization2, "deepObject", "csv")
 	}
 	if r.organizationSlug != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "organization.slug", r.organizationSlug, "form", "")
 	}
 	if r.organizationSlug2 != nil {
-		t := *r.organizationSlug2
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "organization.slug[]", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "organization.slug[]", t, "form", "multi")
-		}
+		parameterAddToHeaderOrQuery(localVarQueryParams, "organization.slug[]", r.organizationSlug2, "deepObject", "csv")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

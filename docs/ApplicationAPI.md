@@ -238,12 +238,12 @@ import (
 
 func main() {
 	page := int32(56) // int32 | The collection page number (optional) (default to 1)
-	slug := "slug_example" // string |  (optional)
-	slug2 := []string{"Inner_example"} // []string |  (optional)
-	organization := "organization_example" // string |  (optional)
-	organization2 := []string{"Inner_example"} // []string |  (optional)
-	organizationSlug := "organizationSlug_example" // string |  (optional)
-	organizationSlug2 := []string{"Inner_example"} // []string |  (optional)
+	slug := "slug_example" // string | Only applications with this exact slug. (optional)
+	slug2 := []string{[]string{"Slug_example"}} // []string | Only applications with this exact slug. (optional)
+	organization := "organization_example" // string | Only applications of this organization, by IRI. (optional)
+	organization2 := []string{[]string{"Organization_example"}} // []string | Only applications of this organization, by IRI. (optional)
+	organizationSlug := "organizationSlug_example" // string | Only applications of the organization with this exact slug. (optional)
+	organizationSlug2 := []string{[]string{"OrganizationSlug_example"}} // []string | Only applications of the organization with this exact slug. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -269,12 +269,12 @@ Other parameters are passed through a pointer to a apiApplicationsListRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int32** | The collection page number | [default to 1]
- **slug** | **string** |  | 
- **slug2** | **[]string** |  | 
- **organization** | **string** |  | 
- **organization2** | **[]string** |  | 
- **organizationSlug** | **string** |  | 
- **organizationSlug2** | **[]string** |  | 
+ **slug** | **string** | Only applications with this exact slug. | 
+ **slug2** | **[][]string** | Only applications with this exact slug. | 
+ **organization** | **string** | Only applications of this organization, by IRI. | 
+ **organization2** | **[][]string** | Only applications of this organization, by IRI. | 
+ **organizationSlug** | **string** | Only applications of the organization with this exact slug. | 
+ **organizationSlug2** | **[][]string** | Only applications of the organization with this exact slug. | 
 
 ### Return type
 
