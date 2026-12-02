@@ -340,8 +340,8 @@ paths:
           type: integer
         style: form
       - deprecated: false
-        description: ""
-        explode: false
+        description: Only applications with this exact slug.
+        explode: true
         in: query
         name: slug
         required: false
@@ -349,7 +349,7 @@ paths:
           type: string
         style: form
       - deprecated: false
-        description: ""
+        description: Only applications with this exact slug.
         explode: true
         in: query
         name: "slug[]"
@@ -359,10 +359,10 @@ paths:
             type: string
           type: array
           default: null
-        style: form
+        style: deepObject
       - deprecated: false
-        description: ""
-        explode: false
+        description: "Only applications of this organization, by IRI."
+        explode: true
         in: query
         name: organization
         required: false
@@ -370,7 +370,7 @@ paths:
           type: string
         style: form
       - deprecated: false
-        description: ""
+        description: "Only applications of this organization, by IRI."
         explode: true
         in: query
         name: "organization[]"
@@ -380,10 +380,10 @@ paths:
             type: string
           type: array
           default: null
-        style: form
+        style: deepObject
       - deprecated: false
-        description: ""
-        explode: false
+        description: Only applications of the organization with this exact slug.
+        explode: true
         in: query
         name: organization.slug
         required: false
@@ -391,7 +391,7 @@ paths:
           type: string
         style: form
       - deprecated: false
-        description: ""
+        description: Only applications of the organization with this exact slug.
         explode: true
         in: query
         name: "organization.slug[]"
@@ -401,7 +401,7 @@ paths:
             type: string
           type: array
           default: null
-        style: form
+        style: deepObject
       responses:
         "200":
           content:
@@ -2034,8 +2034,8 @@ paths:
           type: integer
         style: form
       - deprecated: false
-        description: ""
-        explode: false
+        description: Only the organization with this exact slug.
+        explode: true
         in: query
         name: slug
         required: false
@@ -2043,7 +2043,7 @@ paths:
           type: string
         style: form
       - deprecated: false
-        description: ""
+        description: Only the organization with this exact slug.
         explode: true
         in: query
         name: "slug[]"
@@ -2053,7 +2053,7 @@ paths:
             type: string
           type: array
           default: null
-        style: form
+        style: deepObject
       responses:
         "200":
           content:

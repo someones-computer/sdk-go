@@ -17,7 +17,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"reflect"
 )
 
 
@@ -396,13 +395,13 @@ func (r ApiOrganizationsListRequest) Page(page int32) ApiOrganizationsListReques
 	return r
 }
 
-// 
+// Only the organization with this exact slug.
 func (r ApiOrganizationsListRequest) Slug(slug string) ApiOrganizationsListRequest {
 	r.slug = &slug
 	return r
 }
 
-// 
+// Only the organization with this exact slug.
 func (r ApiOrganizationsListRequest) Slug2(slug2 []string) ApiOrganizationsListRequest {
 	r.slug2 = &slug2
 	return r
@@ -459,15 +458,7 @@ func (a *OrganizationAPIService) OrganizationsListExecute(r ApiOrganizationsList
 		parameterAddToHeaderOrQuery(localVarQueryParams, "slug", r.slug, "form", "")
 	}
 	if r.slug2 != nil {
-		t := *r.slug2
-		if reflect.TypeOf(t).Kind() == reflect.Slice {
-			s := reflect.ValueOf(t)
-			for i := 0; i < s.Len(); i++ {
-				parameterAddToHeaderOrQuery(localVarQueryParams, "slug[]", s.Index(i).Interface(), "form", "multi")
-			}
-		} else {
-			parameterAddToHeaderOrQuery(localVarQueryParams, "slug[]", t, "form", "multi")
-		}
+		parameterAddToHeaderOrQuery(localVarQueryParams, "slug[]", r.slug2, "deepObject", "csv")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
