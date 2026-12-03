@@ -20,5 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Same pinned image as agent-standards languages/go/CLAUDE.md. It reads .golangci.yml.
-      - run: docker run --rm -v "$PWD":/app -w /app golangci/golangci-lint:v2.14.0 golangci-lint run ./...
+      - uses: actions/setup-go@v5
+        with:
+          # golangci-lint v2.14.0 needs Go 1.26 to build. The build job keeps 1.25.
+          go-version: "1.26"
+      # The runner talks to a Docker daemon that cannot see the job's workspace, so a
+      # bind mount of $PWD is empty there. Install the linter in the job instead. The
+      # version is the one agent-standards languages/go/CLAUDE.md pins.
+      - run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0
+      - run: "$(go env GOPATH)/bin/golangci-lint run ./..."
