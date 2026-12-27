@@ -6053,6 +6053,7 @@ components:
             nothing of this application has ever been on a swarm under the old name and
             {@see \App\Service\Placement\StackNaming} is free to derive the current one.
           nullable: true
+          readOnly: true
           type: string
         iconKey:
           description: |-
@@ -6386,6 +6387,7 @@ components:
             nothing of this application has ever been on a swarm under the old name and
             {@see \App\Service\Placement\StackNaming} is free to derive the current one.
           nullable: true
+          readOnly: true
           type: string
         iconKey:
           description: |-
